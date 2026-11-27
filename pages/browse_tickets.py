@@ -37,7 +37,8 @@ def show_browse_tickets():
             ticket = ticket_types[index]
 
             with col:
-                with st.container(border=True):
+                # height="stretch" makes every card in the row match the tallest one
+                with st.container(border=True, height="stretch"):
 
                     st.image(
                         f"static/images/{ticket['image']}",
@@ -46,12 +47,20 @@ def show_browse_tickets():
 
                     st.subheader(ticket["name"])
 
+<<<<<<< HEAD
                     st.markdown(
                     f'<p class="ticket-desc">{ticket["description"]}</p>',
                     unsafe_allow_html=True,
                     )
+=======
+                    st.write(ticket["description"])
+
+                    # Fill leftover space so the buttons line up at the bottom
+                    st.space("stretch")
+
+>>>>>>> c50571d08764d911132fc04e244aa61535fdcfdb
                     if st.button(
-                        "Order Now →",
+                        "Order Now",
                         key=f"order_{ticket['id']}",
                         width="stretch"
                     ):
