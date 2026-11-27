@@ -10,8 +10,20 @@
         "email": "test1@gmail.com",
         "password": "8dab751de3191151a37a41122318c4f86503122735eda235a86eb5c800e59761",
         "salt": "3c9c2c4eecc9ae45c3bbdc6a25566e88350129bacdae9e987f82e7d2f002745b",
-        "tickets": [],
-        "used_voucher": []
+        "tickets": [
+            {
+                "type": "SR Standard Pass",
+                "date_of_visit": "2026-11-27",
+                "time_of_order": "2026-11-27 22:17:44",
+                "adults": 2,
+                "children": 2,
+                "voucher_id": "1",
+                "total_price": 64.0
+            }
+        ],
+        "used_voucher": [
+            "1"
+        ]
     },
     {
         "email": "test2@gmail.com",

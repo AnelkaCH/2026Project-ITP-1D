@@ -1,11 +1,12 @@
-
 import streamlit as st
+
 from services.json_service import load_ticket_types
 
-def show_browse_tickets():
 
-    # Exit button
-    if st.button("← Exit to Home"):
+def show_browse_tickets():
+    # Shows every ticket type
+
+    if st.button("Back to home"):
         st.switch_page(st.session_state.pages["home"])
 
     # Page title
@@ -13,7 +14,7 @@ def show_browse_tickets():
         """
         <div class="title">
             <h1>Embark on your journey today!</h1>
-            <p>Discover the perfect pass for your next adventure.</p>
+            <p>Order your tickets now!</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -37,7 +38,7 @@ def show_browse_tickets():
             ticket = ticket_types[index]
 
             with col:
-                # height="stretch" makes every card in the row match the tallest one
+                # Make cards in a row the same height
                 with st.container(border=True, height="stretch"):
 
                     st.image(
@@ -48,8 +49,10 @@ def show_browse_tickets():
                     st.subheader(ticket["name"])
 
                     st.write(ticket["description"])
+                    st.write(f"Adult Price: ${ticket['adult_price']:.2f}")
+                    st.write(f"Child Price: ${ticket['child_price']:.2f}")
 
-                    # Fill leftover space so the buttons line up at the bottom
+                    # Push the button to the bottom
                     st.space("stretch")
 
                     if st.button(

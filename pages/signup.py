@@ -1,14 +1,11 @@
 import streamlit as st
-import hashlib
-import os
 
 from services.new_account_service import register_account
-from services.validation_service import (
-    is_valid_email, 
-    is_valid_password
-)
+from services.validation_service import is_valid_email, is_valid_password
 
-def show_signup(): #Defining a function to allow new users to sign up
+
+def show_signup():
+    # Sign up page
     st.title("Create an Account")
 
     with st.form("signup_form"):
@@ -18,27 +15,26 @@ def show_signup(): #Defining a function to allow new users to sign up
 
         submitted = st.form_submit_button("Sign Up")
 
-    if submitted: #Checking if the email entered has the correct structure
+    if submitted:
         valid_email = is_valid_email(email)
-        valid_password, mssg_password = is_valid_password(password)
+        valid_password, password_message = is_valid_password(password)
 
-        if not email or not password or not confirm_password: #Making sure user fills in all fields
+        # Check all fields are filled
+        if not email or not password or not confirm_password:
             st.error("Please fill in all required fields.")
 
-
-        elif not valid_email: 
+        elif not valid_email:
             st.error("Invalid email format. Please enter a valid email address.")
 
-        elif password != confirm_password: 
+        elif password != confirm_password:
             st.error("Passwords do not match.")
 
         elif not valid_password:
-            st.error(mssg_password)
+            st.error(password_message)
 
         else:
-            salt = os.urandom(32) #Adding random salt to the password
-            hashed_password = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), salt, 100000) #Hashing password
-            success, message = register_account(email, hashed_password.hex(), salt.hex())
+            # Save the new account
+            success, message = register_account(email, password)
 
             if success:
                 st.success(message)
@@ -46,6 +42,7 @@ def show_signup(): #Defining a function to allow new users to sign up
                 st.error(message)
 
     st.divider()
-    
-    if st.button("Already have an account? Log in"): #Directing the user to the login page if the user clicks the link
+
+    # Go to login page
+    if st.button("Already have an account? Log in"):
         st.switch_page(st.session_state.pages["login"])

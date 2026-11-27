@@ -1,6 +1,6 @@
 import streamlit as st
 
-# Importing the pages. randomm
+# Importing the pages
 from pages.homepage import show_home
 from pages.login import show_login
 from pages.signup import show_signup
@@ -12,7 +12,7 @@ from ui.theme import apply_theme
 
 st.set_page_config(
     page_title="Wunderbar - Ticket Hub",
-    page_icon="🎟️",
+    page_icon="static/images/icon.png",
     layout="wide"
 )
 
@@ -30,7 +30,7 @@ if "current_account" not in st.session_state:
 if "current_ticket_order" not in st.session_state:
     st.session_state.current_ticket_order = None
 
-# Keep the page objects so other files can switch pages
+# Save the pages so other files can switch to them
 st.session_state.pages = {
     "signup": signup,
     "login": login,
@@ -40,7 +40,7 @@ st.session_state.pages = {
     "display_orders": display_orders,
 }
 
-# Only show pages that make sense for the user's login state
+# Show different pages depending on login
 if st.session_state.current_account is None:
     pg = st.navigation([login, signup], position="hidden")
 else:

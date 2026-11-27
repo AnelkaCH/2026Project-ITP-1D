@@ -1,33 +1,54 @@
-from services.json_service import load_accounts, save_accounts
 import hashlib
+import os
 
-def register_account(email, password, salt): #Defining the function for allowing the user to create an account
+from services.json_service import load_accounts, save_accounts
+
+
+def hash_password(password, salt):
+    # Hash the password with the salt
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 100000)
+
+
+def register_account(email, password):
+    # Create a new account
     accounts = load_accounts()
 
-    for account in accounts: #Loads json file onto the variable
-        if account["email"].lower() == email.lower(): #Making it so that email is not case sensitive
+    # Emails are not case sensitive
+    for account in accounts:
+        if account["email"].lower() == email.lower():
             return False, "This email is already registered."
 
-    accounts.append({ #Adding the new users information into the 'accounts' 
+    # Make a random salt and hash the password
+    salt = os.urandom(32)
+    hashed_password = hash_password(password, salt)
+
+    accounts.append({
         "email": email,
-        "password": password,
-        "salt": salt,
+        "password": hashed_password.hex(),
+        "salt": salt.hex(),
         "tickets": [],
         "used_voucher": []
     })
 
-    save_accounts(accounts) #Adding the user information back into the Json file
+    # Save the accounts
+    save_accounts(accounts)
 
-    return True, "Account created successfully! Please login now." 
+    return True, "Account created successfully! Please login now."
 
-def login_account(email, password): #Defining a function to let the users login and hash it for data safety
+
+def login_account(email, password):
+    # Check the email and password
     accounts = load_accounts()
+
     for account in accounts:
         if account["email"].lower() == email.lower():
-            hash_object = hashlib.pbkdf2_hmac('sha256', password.encode('utf-8'), bytes.fromhex(account["salt"]), 100000)
-            if hash_object == bytes.fromhex(account["password"]):
-                # Return the email as stored, so later lookups match exactly
+            salt = bytes.fromhex(account["salt"])
+            hashed_password = hash_password(password, salt)
+
+            if hashed_password == bytes.fromhex(account["password"]):
+                # Return the saved email
                 return True, "Login successful!", account["email"]
-            else:
-                return False, "Invalid email or password.", None
+
+            return False, "Invalid email or password.", None
+
     return False, "Invalid email or password.", None
