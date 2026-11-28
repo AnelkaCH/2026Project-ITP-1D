@@ -48,12 +48,6 @@ def show_browse_tickets():
 
                     st.subheader(ticket["name"])
 
-<<<<<<< HEAD
-                    st.markdown(
-                    f'<p class="ticket-desc">{ticket["description"]}</p>',
-                    unsafe_allow_html=True,
-                    )
-=======
                     st.write(ticket["description"])
                     st.write(f"Adult Price: ${ticket['adult_price']:.2f}")
                     st.write(f"Child Price: ${ticket['child_price']:.2f}")
@@ -61,7 +55,6 @@ def show_browse_tickets():
                     # Push the button to the bottom
                     st.space("stretch")
 
->>>>>>> c50571d08764d911132fc04e244aa61535fdcfdb
                     if st.button(
                         "Order Now",
                         key=f"order_{ticket['id']}",
